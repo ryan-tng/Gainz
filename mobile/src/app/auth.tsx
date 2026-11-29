@@ -192,7 +192,7 @@ export default function AuthScreen() {
                 <Text style={styles.agreeLink} onPress={() => Linking.openURL(`${API_BASE_URL}/privacy`)}>
                   Privacy Policy
                 </Text>
-                . There&apos;s no tolerance for objectionable content or abusive users.
+                .
               </Text>
             </View>
           ) : null}
