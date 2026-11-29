@@ -196,7 +196,6 @@ export default function SettingsScreen() {
                 <Ionicons name="chevron-forward" size={16} color={palette.muted} />
               </View>
             </Pressable>
-            <Text style={styles.hint}>Your data syncs to your account automatically.</Text>
 
             <AppButton
               label={pwOpen ? 'Cancel' : 'Change password'}

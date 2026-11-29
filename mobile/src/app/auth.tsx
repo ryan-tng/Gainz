@@ -4,6 +4,7 @@ import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
   ActivityIndicator,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -135,16 +136,18 @@ export default function AuthScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={8}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <View style={styles.logo}>
-            <Ionicons name="cloud-outline" size={30} color={palette.accent} />
-          </View>
+          <Image
+            source={require('../../assets/images/splash-screen.png')}
+            style={styles.logo}
+            resizeMode="contain"
+            accessibilityLabel="Gainz"
+          />
           <Text style={styles.headline}>
-            {mode === 'signin' ? 'Welcome back' : 'Back up your progress'}
+            {mode === 'signin' ? 'Welcome back' : 'Welcome to Gainz!'}
           </Text>
-          <Text style={styles.sub}>
-            An account backs up your workouts, records, and nutrition to the cloud and syncs them to
-            a new phone.
-          </Text>
+          {mode === 'signup' ? (
+            <Text style={styles.sub}>Let&apos;s get your account set up.</Text>
+          ) : null}
 
           <Text style={styles.label}>Email</Text>
           <TextInput
@@ -244,18 +247,7 @@ const makeStyles = (palette: Palette) =>
     side: { minWidth: 40 },
     topTitle: { color: palette.fg, fontSize: 17, fontWeight: '700' },
     content: { padding: Spacing.four, paddingBottom: Spacing.eight },
-    logo: {
-      width: 60,
-      height: 60,
-      borderRadius: Radius.full,
-      backgroundColor: palette.surface,
-      borderColor: palette.border,
-      borderWidth: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      alignSelf: 'center',
-      marginTop: Spacing.four,
-    },
+    logo: { width: 88, height: 88, alignSelf: 'center', marginTop: Spacing.three },
     headline: {
       color: palette.fg,
       fontSize: 24,
