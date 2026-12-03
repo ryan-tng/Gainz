@@ -10,7 +10,7 @@
     "backgroundColor": "#08090b",
     "ios": {
       "bundleIdentifier": "com.ryantng.gainz",
-      "supportsTablet": true,
+      "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
